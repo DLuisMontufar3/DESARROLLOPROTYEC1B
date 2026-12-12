@@ -1,5 +1,6 @@
 package tutoralerta.servicio;
 
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -15,5 +16,13 @@ class FichaServicioTest {
 
         // presentes: 7, sesiones registradas: 8
         assertEquals("87,5 %", ficha.calcularPorcentajeAsistencia(7, 8));
+    }
+
+    @Test
+    void promedioDeNotas14_16_15Retorna15ConDosDecimales() {
+        FichaServicio ficha = new FichaServicio();
+
+        // notas: 14, 16 y 15
+        assertEquals("15,00", ficha.calcularPromedio(List.of(14.0, 16.0, 15.0)));
     }
 }

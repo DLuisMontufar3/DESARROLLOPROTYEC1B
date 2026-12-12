@@ -24,5 +24,15 @@ class FichaServicioTest {
 
         // notas: 14, 16 y 15
         assertEquals("15,00", ficha.calcularPromedio(List.of(14.0, 16.0, 15.0)));
+    
+    }
+    
+    @Test
+    void sinSesionesRegistradasMuestraSinDatos() {
+        FichaServicio ficha = new FichaServicio();
+
+        // presentes: 0, sesiones registradas: 0
+        assertEquals("Sin datos",
+            ficha.calcularPorcentajeAsistencia(0, 0));
     }
 }

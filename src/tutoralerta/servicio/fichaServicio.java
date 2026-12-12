@@ -2,7 +2,7 @@ package tutoralerta.servicio;
 
 import java.util.Locale;
 
-public class fichaServicio {
+public class FichaServicio {
 
     public String calcularPorcentajeAsistencia(int presentes, int registradas) {
         double porcentaje = ((double) presentes / registradas) * 100.0;

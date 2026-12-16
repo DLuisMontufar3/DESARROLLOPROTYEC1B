@@ -1,49 +1,35 @@
 package tutoralerta.servicio;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 
 import tutoralerta.modelo.FichaEstudiante;
 import tutoralerta.modelo.Nota;
 import tutoralerta.modelo.RegistroAsistencia;
 
-/**
- * Datos calculados para la ficha del estudiante (HU-B4).
- */
 public class FichaServicio {
 
-    /**
-     * Porcentaje de asistencia con un decimal:
-     * presentes / sesiones registradas * 100 (ejemplo: 7 de 8 -> "87,5 %").
-     * Si no hay sesiones registradas devuelve "Sin datos".
-     */
-    public String calcularPorcentajeAsistencia(int presentes, int sesionesRegistradas) {
-        if (sesionesRegistradas == 0) {
+    public String calcularPorcentajeAsistencia(int presentes, int registradas) {
+        if (registradas == 0) {
             return "Sin datos";
         }
-
-        BigDecimal porcentaje = BigDecimal.valueOf(presentes)
-                .multiply(BigDecimal.valueOf(100))
-                .divide(BigDecimal.valueOf(sesionesRegistradas), 1, RoundingMode.HALF_UP);
-
-        return porcentaje.toPlainString().replace('.', ',') + " %";
+        double porcentaje = ((double) presentes / registradas) * 100.0;
+        return String.format(Locale.forLanguageTag("es-EC"), "%.1f %%", porcentaje);
     }
 
-    /**
-     * Promedio de las notas con dos decimales (ejemplo: 14, 16 y 15 -> "15,00").
-     */
-    public String calcularPromedio(List<BigDecimal> notas) {
-        BigDecimal suma = BigDecimal.ZERO;
-        for (BigDecimal nota : notas) {
-            suma = suma.add(nota);
-        }
-        BigDecimal promedio = suma.divide(
-                BigDecimal.valueOf(notas.size()), 2, RoundingMode.HALF_UP);
+    public String calcularPromedio(List<Double> notas) {
+        double suma = 0.0;
 
-        return promedio.toPlainString().replace('.', ',');
+        for (double nota : notas) {
+            suma += nota;
+        }
+
+        double promedio = suma / notas.size();
+
+        return String.format(Locale.forLanguageTag("es-EC"), "%.2f", promedio);
     }
 
     /**

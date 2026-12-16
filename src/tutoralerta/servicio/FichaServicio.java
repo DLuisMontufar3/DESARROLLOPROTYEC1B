@@ -22,6 +22,9 @@ public class FichaServicio {
 
     public String calcularPromedio(List<Double> notas) {
         double suma = 0.0;
+        if (notas.isEmpty()) {
+            return "Sin notas";
+        }
 
         for (double nota : notas) {
             suma += nota;

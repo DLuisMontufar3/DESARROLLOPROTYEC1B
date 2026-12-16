@@ -35,4 +35,12 @@ class FichaServicioTest {
         assertEquals("Sin datos",
             ficha.calcularPorcentajeAsistencia(0, 0));
     }
+    
+        @Test
+    void promedioSinNotasMuestraSinNotas() {
+        FichaServicio ficha = new FichaServicio();
+
+        // sin ninguna nota registrada
+        assertEquals("Sin notas", ficha.calcularPromedio(List.of()));
+    }
 }

@@ -31,24 +31,40 @@ public class RiesgoServicio {
     }
 
     public List<Estudiante> generarListaRiesgo(List<EstudianteEvaluado> estudiantes) {
+        List<EstudianteEvaluado> enRiesgo = filtrarEstudiantesEnRiesgo(estudiantes);
+        ordenarPorRiesgoYApellido(enRiesgo);
+        return extraerEstudiantes(enRiesgo);
+    }
+
+    private List<EstudianteEvaluado> filtrarEstudiantesEnRiesgo(
+            List<EstudianteEvaluado> estudiantes) {
         List<EstudianteEvaluado> enRiesgo = new ArrayList<>();
+
         for (EstudianteEvaluado evaluado : estudiantes) {
             if (!"Bajo".equals(nivelDe(evaluado))) {
                 enRiesgo.add(evaluado);
             }
         }
 
+        return enRiesgo;
+    }
+
+    private void ordenarPorRiesgoYApellido(List<EstudianteEvaluado> enRiesgo) {
         Collator collator = Collator.getInstance(Locale.forLanguageTag("es-EC"));
-        collator.setStrength(Collator.PRIMARY); // ignora tildes y mayusculas, como la lista de estudiantes
+        collator.setStrength(Collator.PRIMARY);
 
         enRiesgo.sort(Comparator
                 .comparingInt((EstudianteEvaluado e) -> "Alto".equals(nivelDe(e)) ? 0 : 1)
                 .thenComparing((EstudianteEvaluado e) -> e.getEstudiante().getApellidos(), collator));
+    }
 
+    private List<Estudiante> extraerEstudiantes(List<EstudianteEvaluado> enRiesgo) {
         List<Estudiante> lista = new ArrayList<>();
+
         for (EstudianteEvaluado evaluado : enRiesgo) {
             lista.add(evaluado.getEstudiante());
         }
+
         return lista;
     }
 

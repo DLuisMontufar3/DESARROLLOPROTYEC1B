@@ -19,4 +19,12 @@ class RiesgoServicioTest {
         // 75 % de asistencia y promedio 18: Medio, por la asistencia
         assertEquals("Medio", riesgo.clasificarRiesgo(75.0, 18.0));
     }
+
+    @Test
+    void clasificaRiesgoEnValoresLimite() {
+        RiesgoServicio riesgo = new RiesgoServicio();
+
+        assertEquals("Medio", riesgo.clasificarRiesgo(70.0, 17.0));
+        assertEquals("Bajo", riesgo.clasificarRiesgo(90.0, 16.0));
+    }
 }

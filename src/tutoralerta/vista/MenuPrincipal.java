@@ -1,4 +1,3 @@
-
 package tutoralerta.vista;
 
 import java.awt.BorderLayout;
@@ -40,6 +39,8 @@ public class MenuPrincipal extends JFrame {
             new Color(99, 102, 241);
     private static final Color ACENTO_FICHA =
             new Color(217, 119, 6);
+    private static final Color ACENTO_RIESGO =
+            new Color(206, 32, 32);
 
     private final CardLayout tarjetas = new CardLayout();
     private final JPanel contenedor = new JPanel(tarjetas);
@@ -119,6 +120,17 @@ public class MenuPrincipal extends JFrame {
         }
     }
 
+    private void abrirRiesgo() {
+        try {
+            mostrarModulo(
+                    "Lista de riesgo",
+                    new PanelRiesgo(this::volverAlMenu));
+
+        } catch (IOException ex) {
+            Mensajes.errorArchivo(this, "archivos de datos", ex);
+        }
+    }
+
     /**
      * Muestra el módulo seleccionado dentro de la misma ventana.
      */
@@ -190,7 +202,7 @@ public class MenuPrincipal extends JFrame {
         subtitulo.setForeground(Color.WHITE);
 
         JLabel escenario = new JLabel(
-                "Escenario B - Sprint 1",
+                "Escenario B - Sprint 2",
                 SwingConstants.CENTER);
 
         escenario.setFont(new Font(
@@ -222,7 +234,7 @@ public class MenuPrincipal extends JFrame {
         instruccion.setForeground(Estilo.TEXTO_SUAVE);
 
         JPanel modulos =
-                new JPanel(new GridLayout(4, 1, 0, 14));
+                new JPanel(new GridLayout(5, 1, 0, 14));
 
         modulos.setOpaque(false);
 
@@ -246,6 +258,11 @@ public class MenuPrincipal extends JFrame {
                 "Consultar notas, promedio y asistencia por estudiante",
                 ACENTO_FICHA);
 
+        JButton botonRiesgo = crearBoton(
+                "Lista de riesgo",
+                "Ver los estudiantes en riesgo alto y medio",
+                ACENTO_RIESGO);
+
         botonEstudiantes.addActionListener(
                 e -> abrirEstudiantes());
 
@@ -258,10 +275,14 @@ public class MenuPrincipal extends JFrame {
         botonFicha.addActionListener(
                 e -> abrirFicha());
 
+        botonRiesgo.addActionListener(
+                e -> abrirRiesgo());
+
         modulos.add(botonEstudiantes);
         modulos.add(botonAsistencia);
         modulos.add(botonNotas);
         modulos.add(botonFicha);
+        modulos.add(botonRiesgo);
 
         contenido.add(instruccion, BorderLayout.NORTH);
         contenido.add(modulos, BorderLayout.CENTER);

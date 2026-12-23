@@ -42,4 +42,15 @@ class RiesgoServicioTest {
         assertEquals("Alto",
                 riesgo.clasificarRiesgo(65.0, 15.0));
     }
+
+    @Test
+    void clasificaRiesgoCuandoEstudianteNoTieneSesiones() {
+        RiesgoServicio riesgo = new RiesgoServicio();
+
+        assertEquals("Medio",
+                riesgo.clasificarRiesgo(null, 15.0));
+
+        assertEquals("Alto",
+                riesgo.clasificarRiesgo(null, 13.0));
+    }
 }

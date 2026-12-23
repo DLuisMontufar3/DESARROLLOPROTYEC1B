@@ -2,3 +2,6 @@ build/
 nbproject/private/
 /dist/*
 !/dist/TutorAlerta.jar
+
+lib-test/
+pruebas-maven/target/

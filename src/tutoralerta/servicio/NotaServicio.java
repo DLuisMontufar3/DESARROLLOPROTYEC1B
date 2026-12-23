@@ -60,6 +60,23 @@ public class NotaServicio {
                 .thenComparing(Evaluacion::getNombre));
         return copia;
     }
+    /**
+    * Obtiene todas las notas registradas de un estudiante.
+    */
+    public List<Nota> obtenerNotasEstudiante(String cedula) {
+        List<Nota> resultado = new ArrayList<>();
+        if (cedula == null || cedula.trim().isEmpty()) {
+            return resultado;
+        }
+        for (Nota nota : notas) {
+            if (nota.getCedula().equals(cedula.trim())
+                    && nota.getValor() != null) {
+                resultado.add(nota);
+            }
+        }
+        return resultado;
+    }
+                
 
     /** Busca una evaluación por nombre y fecha; devuelve null si no existe. */
     public Evaluacion buscarEvaluacion(String nombre, String fecha) {

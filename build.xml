@@ -70,4 +70,32 @@
     nbproject/build-impl.xml file. 
 
     -->
+
+    <!-- ===== Pruebas JUnit 5 =====
+         El Ant de NetBeans solo ejecuta JUnit 4, asi que "Test Project" decia
+         "No tests executed". Este bloque ejecuta los tests JUnit 5 al final de
+         "Test Project" y muestra el reporte en la ventana Output. -->
+    <property name="junit5.version" value="1.11.4"/>
+    <property name="junit5.dir" location="lib-test"/>
+    <property name="junit5.jar" location="${junit5.dir}/junit-platform-console-standalone-${junit5.version}.jar"/>
+
+    <target name="-junit5-descargar">
+        <mkdir dir="${junit5.dir}"/>
+        <get src="https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/${junit5.version}/junit-platform-console-standalone-${junit5.version}.jar"
+             dest="${junit5.jar}" skipexisting="true" retries="2"/>
+    </target>
+
+    <target name="-post-test-run" depends="-junit5-descargar">
+        <java jar="${junit5.jar}" fork="true" failonerror="true" dir="${basedir}">
+            <arg value="execute"/>
+            <arg value="--class-path"/>
+            <arg value="${build.classes.dir}${path.separator}${build.test.classes.dir}"/>
+            <arg value="--scan-class-path"/>
+            <arg value="${build.test.classes.dir}"/>
+            <arg value="--details=tree"/>
+            <arg value="--details-theme=ascii"/>
+            <arg value="--disable-ansi-colors"/>
+            <arg value="--disable-banner"/>
+        </java>
+    </target>
 </project>

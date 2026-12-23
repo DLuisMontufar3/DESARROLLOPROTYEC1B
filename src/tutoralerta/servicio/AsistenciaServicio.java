@@ -41,12 +41,12 @@ public class AsistenciaServicio {
         List<RegistroAsistencia> asistencia = new ArrayList<>();
 
         for (Estudiante estudiante : estudiantes) {
-
             boolean presente = true;
 
             for (RegistroAsistencia registro : registros) {
                 if (registro.getFecha().equals(fecha)
-                        && registro.getCedula().equals(estudiante.getCedula())) {
+                        && registro.getCedula().equals(
+                                estudiante.getCedula())) {
                     presente = registro.isPresente();
                     break;
                 }
@@ -55,11 +55,31 @@ public class AsistenciaServicio {
             asistencia.add(new RegistroAsistencia(
                     estudiante.getCedula(),
                     fecha,
-                    presente
-            ));
+                    presente));
         }
 
         return asistencia;
+    }
+
+    /**
+     * Obtiene todos los registros de asistencia de un estudiante.
+     */
+    public List<RegistroAsistencia> obtenerRegistrosEstudiante(
+            String cedula) {
+
+        List<RegistroAsistencia> resultado = new ArrayList<>();
+
+        if (cedula == null || cedula.trim().isEmpty()) {
+            return resultado;
+        }
+
+        for (RegistroAsistencia registro : registros) {
+            if (registro.getCedula().equals(cedula.trim())) {
+                resultado.add(registro);
+            }
+        }
+
+        return resultado;
     }
 
     /**
@@ -95,7 +115,6 @@ public class AsistenciaServicio {
         Set<String> cedulasRegistradas = new HashSet<>();
 
         for (RegistroAsistencia registro : asistencia) {
-
             if (!registro.getFecha().equals(fecha)) {
                 throw new IllegalArgumentException(
                         "La fecha de los registros no coincide con la sesión.");
@@ -104,7 +123,8 @@ public class AsistenciaServicio {
             if (estudianteServicio.buscarPorCedula(
                     registro.getCedula()) == null) {
                 throw new IllegalArgumentException(
-                        "Existe una cédula que no pertenece a un estudiante registrado.");
+                        "Existe una cédula que no pertenece "
+                        + "a un estudiante registrado.");
             }
 
             if (!cedulasRegistradas.add(registro.getCedula())) {

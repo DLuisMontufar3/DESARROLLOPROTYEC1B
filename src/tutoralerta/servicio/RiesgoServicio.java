@@ -7,6 +7,8 @@ import java.util.Locale;
 
 import tutoralerta.modelo.Estudiante;
 import tutoralerta.modelo.EstudianteEvaluado;
+import tutoralerta.modelo.Nota;
+import tutoralerta.modelo.RegistroAsistencia;
 
 public class RiesgoServicio {
 
@@ -70,6 +72,47 @@ public class RiesgoServicio {
 
     private String nivelDe(EstudianteEvaluado evaluado) {
         return clasificarRiesgo(evaluado.getPorcentajeAsistencia(), evaluado.getPromedio());
+    }
+
+    /**
+     * Arma la evaluación de un estudiante a partir de sus registros.
+     * Si no tiene sesiones o no tiene notas, ese valor queda en null (sin dato).
+     */
+    public EstudianteEvaluado evaluar(Estudiante estudiante,
+                                      List<RegistroAsistencia> asistencias,
+                                      List<Nota> notas) {
+        return new EstudianteEvaluado(
+                estudiante,
+                calcularPorcentajeAsistencia(asistencias),
+                calcularPromedio(notas));
+    }
+
+    private Double calcularPorcentajeAsistencia(List<RegistroAsistencia> asistencias) {
+        if (asistencias.isEmpty()) {
+            return null;
+        }
+
+        int presentes = 0;
+        for (RegistroAsistencia registro : asistencias) {
+            if (registro.isPresente()) {
+                presentes++;
+            }
+        }
+
+        return presentes * 100.0 / asistencias.size();
+    }
+
+    private Double calcularPromedio(List<Nota> notas) {
+        if (notas.isEmpty()) {
+            return null;
+        }
+
+        double suma = 0.0;
+        for (Nota nota : notas) {
+            suma += nota.getValor().doubleValue();
+        }
+
+        return suma / notas.size();
     }
 
 }
